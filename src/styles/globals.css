@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens (extracted 1:1 from source) ── */
+@layer base {
+  :root {
+    --background:              0 0% 100%;
+    --background-alt:          60 8% 97%;       /* faint olive-warm white */
+    --foreground:              60 15% 12%;       /* near-black with olive undertone */
+    /* Primary → deep olive */
+    --primary:                 60 25% 22%;
+    --primary-foreground:      60 20% 96%;
+    --secondary:               60 8% 95%;
+    --secondary-foreground:    60 25% 22%;
+    /* Accent → warm gold */
+    --accent:                  43 55% 52%;
+    --accent-foreground:       0 0% 100%;
+    --muted:                   60 8% 95%;
+    --muted-foreground:        60 8% 42%;
+    --card:                    0 0% 100%;
+    --card-foreground:         60 15% 12%;
+    --popover:                 0 0% 100%;
+    --popover-foreground:      60 15% 12%;
+    --destructive:             0 84% 60%;
+    --destructive-foreground:  0 0% 100%;
+    --border:                  60 8% 88%;
+    --input:                   60 8% 88%;
+    --ring:                    60 25% 22%;
+    --radius:                  0.25rem;
+  }
+
+  .dark {
+    --background:              60 12% 7%;        /* deep olive-black */
+    --background-alt:          60 10% 10%;
+    --foreground:              60 15% 92%;
+    /* Primary → lighter olive for dark bg readability */
+    --primary:                 60 28% 52%;
+    --primary-foreground:      60 12% 7%;
+    --secondary:               60 10% 13%;
+    --secondary-foreground:    60 15% 92%;
+    /* Accent → gold (unchanged across modes) */
+    --accent:                  43 55% 52%;
+    --accent-foreground:       0 0% 100%;
+    --muted:                   60 10% 13%;
+    --muted-foreground:        60 8% 58%;
+    --card:                    60 10% 9%;
+    --card-foreground:         60 15% 92%;
+    --border:                  60 10% 16%;
+    --input:                   60 10% 16%;
+    --ring:                    60 28% 52%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    font-family: Inter, system-ui, sans-serif;
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: hsl(var(--primary));
+  }
+}
+
+/* ── Custom utilities (extracted from source) ── */
+@layer components {
+  /* Container matching source breakpoints exactly */
+  .container-custom {
+    @apply px-4 md:px-8 xl:px-12;
+  }
+
+  /* Animated underline link */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300;
+  }
+  .link-underline:hover::after {
+    @apply scale-x-100;
+  }
+
+  /* Card hover lift */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-md;
+  }
+
+  /* Serif display headings */
+  .heading-display {
+    font-family: "Playfair Display", Georgia, serif;
+    @apply font-semibold leading-tight;
+  }
+
+  /* Animated fade-in-up used on scroll-reveal elements */
+  .animate-on-scroll {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+  .animate-on-scroll.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
